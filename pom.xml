@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath/>
+	</parent>
+
+	<!-- Same Spring Boot parent as the server (fream-backend), so the provided libraries have the server's versions. -->
+	<groupId>org.fream</groupId>
+	<version>0.7.0</version>
+	<licenses>
+		<license>
+			<name>CC-BY-NC-SA-4.0</name>
+			<url>https://creativecommons.org/licenses/by-nc-sa/4.0/</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+
+	<properties>
+		<java.version>26</java.version>
+		<!-- The Fream server this plugin is built for (fream-plugin-api from fream-backend: mvn install there). -->
+		<fream.version>0.7.0</fream.version>
+	</properties>
+
+	<!--
+		Template for a client only plugin of level "native": an own program per platform (fream-client/bin), no Java
+		talked to with JSON lines. Level native is loaded when signed by a trusted key or confirmed by the admin.
+	-->
+	<artifactId>fream-example-native-plugin</artifactId>
+
+	<build>
+		<resources>
+			<resource>
+				<!--
+					Only the manifest is filtered, Maven replaces @project.version@ there. The client files are copied
+					unchanged, so their content (and the SHA-256 sums of native programs) stays exactly as written.
+				-->
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+				<includes>
+					<include>fream-plugin.properties</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>false</filtering>
+				<excludes>
+					<exclude>fream-plugin.properties</exclude>
+				</excludes>
+			</resource>
+		</resources>
+	</build>
+</project>

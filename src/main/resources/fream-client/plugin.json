@@ -1,0 +1,10 @@
+{
+  "level": "native",
+  "title": {"en": "Example Native", "de": "Beispiel Native"},
+  "script": "ui.js",
+  "native": {
+    "linux-x86_64": "bin/helper.sh",
+    "linux-aarch64": "bin/helper.sh"
+  },
+  "network": []
+}
