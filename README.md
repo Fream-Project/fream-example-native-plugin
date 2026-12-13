@@ -28,12 +28,11 @@ platform it supports (`linux-x86_64`, `linux-aarch64`, `windows-x86_64`, `window
 
 ## Build and sign
 
-Needs `fream-plugin-api` in the version `fream.version` of `pom.xml`: until it is in the package registry, run
-`./mvnw install -DskipTests` once in `fream-backend` (cloned next to this repository). Signing is optional, without a
-signature the admin confirms the jar in the plugin menu.
+The build needs no plugin API. Signing is optional, without a signature the admin confirms the jar in the plugin menu.
+The signing tool is part of `fream-plugin-api-<version>.jar` from the [releases of fream-backend](https://github.com/Fream-Project/fream-backend/releases).
 
 ```bash
 ./mvnw package
-java -cp ../fream-backend/fream-plugin-api/target/fream-plugin-api-<version>.jar org.fream.plugin.tools.PluginSigner \
+java -cp fream-plugin-api-<version>.jar org.fream.plugin.tools.PluginSigner \
   sign target/fream-example-native-plugin-<version>.jar <key>.key <key>.pub
 ```
