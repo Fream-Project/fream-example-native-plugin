@@ -23,7 +23,7 @@
 	<properties>
 		<java.version>26</java.version>
 		<!-- The Fream server this plugin is built for. -->
-		<fream.version>0.7.0</fream.version>
+		<fream.version>0.8.0</fream.version>
 	</properties>
 
 	<!--
